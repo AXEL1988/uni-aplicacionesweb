@@ -1,0 +1,24 @@
+# Sistema / editores
+.DS_Store
+.vs/
+.vscode/
+.idea/
+*.swp
+
+# .NET
+bin/
+obj/
+*.user
+*.suo
+
+# Node / frontend
+node_modules/
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+
+# Datos locales de bases de datos (volúmenes de Docker)
+pgdata/

@@ -1,0 +1,19 @@
+# Base de datos PostgreSQL de la tarea 1.
+# Levantar:  docker compose up -d
+# Borrar todo (incluidos los datos):  docker compose down -v
+services:
+  db:
+    image: postgres:16
+    container_name: tarea01-postgres
+    environment:
+      POSTGRES_DB: tarea01
+      POSTGRES_USER: tarea
+      POSTGRES_PASSWORD: tarea123
+      TZ: America/Guayaquil   # hora de Ecuador
+    ports:
+      - "5440:5432"   # puerto 5440 en la máquina para no chocar con otros PostgreSQL
+    volumes:
+      - tarea01_datos:/var/lib/postgresql/data
+
+volumes:
+  tarea01_datos:

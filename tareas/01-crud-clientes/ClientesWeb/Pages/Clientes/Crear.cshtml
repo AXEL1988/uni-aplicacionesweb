@@ -1,0 +1,20 @@
+@page
+@model ClientesWeb.Pages.Clientes.CrearModel
+@{
+    ViewData["Title"] = "Nuevo cliente";
+}
+
+<h1 class="h3 mb-3">Nuevo cliente</h1>
+
+<form method="post">
+    <partial name="_Formulario" for="Cliente" />
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a class="btn btn-secondary" asp-page="Index">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

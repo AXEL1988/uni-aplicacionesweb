@@ -1,0 +1,12 @@
+@page "{id:int}"
+@model ClientesWeb.Pages.Clientes.DetallesModel
+@{
+    ViewData["Title"] = "Detalle del cliente";
+}
+
+<h1 class="h3 mb-3">Detalle del cliente</h1>
+
+<partial name="_Datos" model="Model.Cliente" />
+
+<a class="btn btn-primary" asp-page="Editar" asp-route-id="@Model.Cliente.Id">Editar</a>
+<a class="btn btn-secondary" asp-page="Index">Volver</a>
