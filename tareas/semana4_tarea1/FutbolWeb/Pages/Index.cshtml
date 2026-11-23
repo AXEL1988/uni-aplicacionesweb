@@ -1,0 +1,18 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="text-center py-4">
+    <h1 class="display-5">Campeonatos de Fútbol</h1>
+    <p class="lead">Semana 4, Tarea 1: sistema con 5 entidades relacionadas, generado con scaffolding (Razor Pages, EF Core y PostgreSQL).</p>
+</div>
+
+<div class="list-group col-md-6 mx-auto">
+    <a class="list-group-item list-group-item-action" asp-page="/Campeonatos/Index">Campeonatos</a>
+    <a class="list-group-item list-group-item-action" asp-page="/Categorias/Index">Categorías</a>
+    <a class="list-group-item list-group-item-action" asp-page="/Jugadores/Index">Jugadores</a>
+    <a class="list-group-item list-group-item-action" asp-page="/Arbitros/Index">Árbitros</a>
+    <a class="list-group-item list-group-item-action" asp-page="/Resultados/Index">Resultados</a>
+</div>

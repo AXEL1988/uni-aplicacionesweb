@@ -1,0 +1,54 @@
+@page
+@model FutbolWeb.Pages.Resultados.IndexModel
+
+@{
+    ViewData["Title"] = "Resultados";
+}
+
+<h1>Resultados</h1>
+
+<p>
+    <a asp-page="Create">Crear nuevo</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Resultado[0].FechaPartido)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Resultado[0].Goles)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Resultado[0].Jugador)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Resultado[0].Arbitro)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Resultado) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaPartido)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Goles)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Jugador.Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Arbitro.Nombre)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Editar</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Detalles</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

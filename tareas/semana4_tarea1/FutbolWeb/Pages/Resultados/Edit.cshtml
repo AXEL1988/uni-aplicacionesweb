@@ -1,0 +1,50 @@
+@page
+@model FutbolWeb.Pages.Resultados.EditModel
+
+@{
+    ViewData["Title"] = "Editar";
+}
+
+<h1>Editar</h1>
+
+<h4>Resultado</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Resultado.Id" />
+            <div class="form-group">
+                <label asp-for="Resultado.FechaPartido" class="control-label"></label>
+                <input asp-for="Resultado.FechaPartido" class="form-control" />
+                <span asp-validation-for="Resultado.FechaPartido" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Resultado.Goles" class="control-label"></label>
+                <input asp-for="Resultado.Goles" class="form-control" />
+                <span asp-validation-for="Resultado.Goles" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Resultado.JugadorId" class="control-label"></label>
+                <select asp-for="Resultado.JugadorId" class="form-control" asp-items="ViewBag.JugadorId" ></select>
+                <span asp-validation-for="Resultado.JugadorId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Resultado.ArbitroId" class="control-label"></label>
+                <select asp-for="Resultado.ArbitroId" class="form-control" asp-items="ViewBag.ArbitroId" ></select>
+                <span asp-validation-for="Resultado.ArbitroId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Guardar" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Volver a la lista</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,52 @@
+@page
+@model FutbolWeb.Pages.Arbitros.CreateModel
+
+        @{
+        ViewData["Title"] = "Crear";
+        }
+        
+        <h1>Crear</h1>
+        
+    <h4>Árbitro</h4>
+    <hr />
+    <div class="row">
+    <div class="col-md-4">
+    <form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Arbitro.Nombre" class="control-label"></label>
+                <input asp-for="Arbitro.Nombre" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Arbitro.Nombre" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Arbitro.Cedula" class="control-label"></label>
+                <input asp-for="Arbitro.Cedula" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Arbitro.Cedula" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Arbitro.Telefono" class="control-label"></label>
+                <input asp-for="Arbitro.Telefono" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Arbitro.Telefono" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Arbitro.AniosExperiencia" class="control-label"></label>
+                <input asp-for="Arbitro.AniosExperiencia" class="form-control" />
+                <span asp-validation-for="Arbitro.AniosExperiencia" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Crear" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index">Volver a la lista</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
