@@ -1,0 +1,20 @@
+# Base de datos PostgreSQL de la tarea 1 de la semana 5.
+# La contraseña se lee del archivo .env (no se sube al repositorio). Copiar .env.example a .env.
+# Levantar:  docker compose up -d
+# Borrar todo (incluidos los datos):  docker compose down -v
+services:
+  db:
+    image: postgres:16
+    container_name: semana5-tarea1-postgres
+    environment:
+      POSTGRES_DB: medicos
+      POSTGRES_USER: ${POSTGRES_USER:-medicos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD en el archivo .env}
+      TZ: America/Guayaquil   # hora de Ecuador
+    ports:
+      - "5442:5432"   # puerto 5442 en la máquina para no chocar con otros PostgreSQL
+    volumes:
+      - semana5_tarea1_datos:/var/lib/postgresql/data
+
+volumes:
+  semana5_tarea1_datos:

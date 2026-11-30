@@ -1,0 +1,31 @@
+<a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
+
+<nav class="navbar navbar-expand navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" routerLink="/medicos">Registro de médicos</a>
+
+    @if (auth.usuario(); as usuario) {
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/medicos" routerLinkActive="active"
+             [routerLinkActiveOptions]="{ exact: true }">Médicos</a>
+        </li>
+        @if (auth.esAdmin()) {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/medicos/nuevo" routerLinkActive="active">Registrar</a>
+          </li>
+        }
+      </ul>
+      <span class="navbar-text text-white me-3 d-none d-md-inline">
+        {{ usuario.nombre }} <span class="badge text-bg-light">{{ usuario.rol }}</span>
+      </span>
+      <button type="button" class="btn btn-outline-light btn-sm" (click)="auth.logout()">
+        Cerrar sesión
+      </button>
+    }
+  </div>
+</nav>
+
+<main id="contenido" class="container py-4">
+  <router-outlet />
+</main>
