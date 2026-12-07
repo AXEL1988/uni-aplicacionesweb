@@ -1,0 +1,70 @@
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+  <h1 class="h3 mb-0">Médicos</h1>
+  @if (auth.esAdmin()) {
+    <a routerLink="/medicos/nuevo" class="btn btn-primary">+ Registrar médico</a>
+  }
+</div>
+
+@if (notificacion.mensaje(); as texto) {
+  <div class="alert alert-success alert-dismissible" role="status">
+    {{ texto }}
+    <button type="button" class="btn-close" aria-label="Cerrar" (click)="notificacion.cerrar()"></button>
+  </div>
+}
+
+@if (sinPermiso()) {
+  <div class="alert alert-warning" role="alert">
+    Su usuario es de solo consulta: no tiene permisos para registrar médicos.
+  </div>
+}
+
+<div class="mb-3">
+  <label for="buscar" class="form-label visually-hidden">Buscar médico</label>
+  <input id="buscar" type="search" class="form-control" placeholder="Buscar por nombre, cédula o especialidad"
+         [value]="filtro()" (input)="filtro.set($any($event.target).value)" />
+</div>
+
+@if (cargando()) {
+  <div class="d-flex align-items-center gap-2 text-body-secondary" role="status">
+    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span> Cargando médicos...
+  </div>
+} @else if (error(); as texto) {
+  <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
+    <span>{{ texto }}</span>
+    <button type="button" class="btn btn-outline-danger btn-sm" (click)="cargar()">Reintentar</button>
+  </div>
+} @else {
+  <div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+      <caption class="small">{{ medicosFiltrados().length }} de {{ medicos().length }} médicos</caption>
+      <thead class="table-light">
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Apellidos y nombres</th>
+          <th scope="col">Cédula</th>
+          <th scope="col">Especialidad</th>
+          <th scope="col">Teléfono</th>
+          <th scope="col">Email</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (medico of medicosFiltrados(); track medico.id) {
+          <tr>
+            <td>{{ medico.id }}</td>
+            <td>{{ medico.apellidos }} {{ medico.nombres }}</td>
+            <td>{{ medico.cedula }}</td>
+            <td><span class="badge text-bg-info">{{ medico.especialidad }}</span></td>
+            <td>{{ medico.telefono }}</td>
+            <td>{{ medico.email }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="text-center text-body-secondary py-4">
+              {{ medicos().length ? 'Ningún médico coincide con la búsqueda.' : 'Aún no hay médicos registrados.' }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

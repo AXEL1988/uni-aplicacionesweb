@@ -1,0 +1,81 @@
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <h1 class="h3 mb-3">Registrar médico</h1>
+
+    @if (error(); as texto) {
+      <div class="alert alert-danger" role="alert">{{ texto }}</div>
+    }
+
+    <form class="card card-body shadow-sm" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label for="nombres" class="form-label">Nombres</label>
+          <input id="nombres" type="text" class="form-control" formControlName="nombres" autofocus
+                 autocomplete="given-name" [class.is-invalid]="invalido('nombres')"
+                 [attr.aria-invalid]="invalido('nombres')" aria-describedby="nombres-error" />
+          <div id="nombres-error" class="invalid-feedback">{{ mensaje('nombres') }}</div>
+        </div>
+
+        <div class="col-md-6">
+          <label for="apellidos" class="form-label">Apellidos</label>
+          <input id="apellidos" type="text" class="form-control" formControlName="apellidos"
+                 autocomplete="family-name" [class.is-invalid]="invalido('apellidos')"
+                 [attr.aria-invalid]="invalido('apellidos')" aria-describedby="apellidos-error" />
+          <div id="apellidos-error" class="invalid-feedback">{{ mensaje('apellidos') }}</div>
+        </div>
+
+        <div class="col-md-6">
+          <label for="cedula" class="form-label">Cédula</label>
+          <input id="cedula" type="text" class="form-control" formControlName="cedula"
+                 inputmode="numeric" maxlength="10" [class.is-invalid]="invalido('cedula')"
+                 [attr.aria-invalid]="invalido('cedula')" aria-describedby="cedula-ayuda cedula-error" />
+          <div id="cedula-ayuda" class="form-text">10 dígitos, sin guion.</div>
+          <div id="cedula-error" class="invalid-feedback">{{ mensaje('cedula') }}</div>
+        </div>
+
+        <div class="col-md-6">
+          <label for="especialidad" class="form-label">Especialidad</label>
+          <select id="especialidad" class="form-select" formControlName="especialidadId"
+                  [class.is-invalid]="invalido('especialidadId')"
+                  [attr.aria-invalid]="invalido('especialidadId')" aria-describedby="especialidad-error">
+            <option [ngValue]="0" disabled>
+              {{ cargandoEspecialidades() ? 'Cargando especialidades...' : 'Seleccione una especialidad' }}
+            </option>
+            @for (especialidad of especialidades(); track especialidad.id) {
+              <option [ngValue]="especialidad.id" [title]="especialidad.descripcion">{{ especialidad.nombre }}</option>
+            }
+          </select>
+          <div id="especialidad-error" class="invalid-feedback">{{ mensaje('especialidadId') }}</div>
+        </div>
+
+        <div class="col-md-6">
+          <label for="telefono" class="form-label">Teléfono celular</label>
+          <input id="telefono" type="tel" class="form-control" formControlName="telefono"
+                 inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="09XXXXXXXX"
+                 [class.is-invalid]="invalido('telefono')" [attr.aria-invalid]="invalido('telefono')"
+                 aria-describedby="telefono-error" />
+          <div id="telefono-error" class="invalid-feedback">{{ mensaje('telefono') }}</div>
+        </div>
+
+        <div class="col-md-6">
+          <label for="email" class="form-label">Email</label>
+          <input id="email" type="email" class="form-control" formControlName="email"
+                 autocomplete="email" [class.is-invalid]="invalido('email')"
+                 [attr.aria-invalid]="invalido('email')" aria-describedby="email-error" />
+          <div id="email-error" class="invalid-feedback">{{ mensaje('email') }}</div>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 justify-content-end mt-4">
+        <a routerLink="/medicos" class="btn btn-outline-secondary">Cancelar</a>
+        <button type="submit" class="btn btn-primary" [disabled]="form.invalid || enviando()">
+          @if (enviando()) {
+            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span> Guardando...
+          } @else {
+            Guardar médico
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

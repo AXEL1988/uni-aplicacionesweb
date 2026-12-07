@@ -1,0 +1,104 @@
+# Pruebas manuales de la API (VS Code con la extensión "REST Client", Rider o Visual Studio).
+# Requisito: API corriendo con "dotnet run --launch-profile https".
+# El cliente guarda las cookies entre peticiones, igual que un navegador.
+#
+# Orden sugerido: 1 -> 2 -> 3 ... Copie el valor de la cookie XSRF-TOKEN que llega en
+# la respuesta de (1) y de (3) en la variable @xsrf antes de hacer cada POST.
+
+@api = https://localhost:7133
+@xsrf = pegar-aqui-el-valor-de-la-cookie-XSRF-TOKEN
+
+### 1. Obtener el token XSRF (204 + cookie XSRF-TOKEN)
+GET {{api}}/api/auth/xsrf
+
+### 2. Sin sesión -> 401
+GET {{api}}/api/medicos
+
+### 3. Login correcto (admin) -> 200 + cookie MedicosApp.Sesion (HttpOnly; Secure; SameSite=Strict)
+POST {{api}}/api/auth/login
+Content-Type: application/json
+X-XSRF-TOKEN: {{xsrf}}
+
+{
+  "usuario": "admin",
+  "password": "Admin123!"
+}
+
+### 4. Login con contraseña incorrecta -> 401 (tras 5 intentos -> 429 bloqueado 5 minutos)
+POST {{api}}/api/auth/login
+Content-Type: application/json
+X-XSRF-TOKEN: {{xsrf}}
+
+{
+  "usuario": "consulta",
+  "password": "incorrecta"
+}
+
+### 5. Login sin datos -> 400 con los errores de validación
+POST {{api}}/api/auth/login
+Content-Type: application/json
+X-XSRF-TOKEN: {{xsrf}}
+
+{
+  "usuario": "",
+  "password": ""
+}
+
+### 6. Usuario con sesión -> 200
+GET {{api}}/api/auth/sesion
+
+### 7. Especialidades para el select -> 200
+GET {{api}}/api/especialidades
+
+### 8. Tabla de médicos -> 200
+GET {{api}}/api/medicos
+
+### 9. Insertar médico (como admin) -> 201
+POST {{api}}/api/medicos
+Content-Type: application/json
+X-XSRF-TOKEN: {{xsrf}}
+
+{
+  "nombres": "Ana Belén",
+  "apellidos": "Torres Lema",
+  "cedula": "1805566778",
+  "telefono": "0995566778",
+  "email": "atorres@clinica.ec",
+  "especialidadId": 4
+}
+
+### 10. Insertar médico con datos inválidos -> 400
+POST {{api}}/api/medicos
+Content-Type: application/json
+X-XSRF-TOKEN: {{xsrf}}
+
+{
+  "nombres": "",
+  "apellidos": "X",
+  "cedula": "123",
+  "telefono": "abc",
+  "email": "no-es-email",
+  "especialidadId": 0
+}
+
+### 11. Insertar médico SIN cabecera X-XSRF-TOKEN -> 400 (protección CSRF)
+POST {{api}}/api/medicos
+Content-Type: application/json
+
+{
+  "nombres": "Sin",
+  "apellidos": "Token",
+  "cedula": "1800000000",
+  "telefono": "0990000000",
+  "email": "sintoken@clinica.ec",
+  "especialidadId": 1
+}
+
+### 12. Logout -> 204 (borra la sesión del servidor)
+POST {{api}}/api/auth/logout
+X-XSRF-TOKEN: {{xsrf}}
+
+### 13. Después del logout -> 401
+GET {{api}}/api/medicos
+
+# Para ver el 403: haga login con "consulta" / "Consulta123!" (paso 3) y luego ejecute el paso 9.
