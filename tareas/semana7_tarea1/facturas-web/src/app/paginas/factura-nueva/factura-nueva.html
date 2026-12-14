@@ -1,0 +1,159 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">Nueva factura</h1>
+  <div class="d-flex gap-2">
+    <button type="button" class="btn btn-outline-secondary" (click)="cargarEjemplo()" [disabled]="cargando()">
+      Cargar ejemplo
+    </button>
+    <button type="button" class="btn btn-outline-danger" (click)="limpiar()">Limpiar</button>
+  </div>
+</div>
+
+@if (error(); as mensaje) {
+  <div class="alert alert-danger" role="alert">{{ mensaje }}</div>
+}
+
+@if (cargando()) {
+  <div class="text-center py-5" role="status">
+    <div class="spinner-border text-primary"></div>
+    <p class="mt-2 text-body-secondary">Cargando clientes y productos…</p>
+  </div>
+} @else {
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <!-- Cliente -->
+      <section class="card mb-4">
+        <div class="card-header fw-semibold">1. Cliente</div>
+        <div class="card-body">
+          <label for="cliente" class="form-label">Seleccione el cliente</label>
+          <select id="cliente" class="form-select" (change)="seleccionarCliente($any($event.target).value)">
+            <option value="" [selected]="clienteId() === null">— Seleccione —</option>
+            @for (c of clientes(); track c.id) {
+              <option [value]="c.id" [selected]="c.id === clienteId()">{{ c.razonSocial }} ({{ c.identificacion }})</option>
+            }
+          </select>
+
+          @if (cliente(); as c) {
+            <dl class="row small mt-3 mb-0">
+              <dt class="col-sm-3">Dirección</dt><dd class="col-sm-9">{{ c.direccion }}</dd>
+              <dt class="col-sm-3">Teléfono</dt><dd class="col-sm-9">{{ c.telefono }}</dd>
+              <dt class="col-sm-3">Email</dt><dd class="col-sm-9 mb-0">{{ c.email }}</dd>
+            </dl>
+          }
+        </div>
+      </section>
+
+      <!-- Productos -->
+      <section class="card">
+        <div class="card-header fw-semibold">2. Productos</div>
+        <div class="card-body">
+          <div class="row g-2 align-items-end mb-3">
+            <div class="col-sm-7">
+              <label for="producto" class="form-label">Producto</label>
+              <select id="producto" class="form-select"
+                      (change)="productoSeleccionado.set($any($event.target).value ? +$any($event.target).value : null)">
+                <option value="" [selected]="productoSeleccionado() === null">— Seleccione —</option>
+                @for (p of productos(); track p.id) {
+                  <option [value]="p.id" [selected]="p.id === productoSeleccionado()">
+                    {{ p.codigo }} · {{ p.nombre }} · {{ p.precioUnitario | currency: 'USD' : 'symbol' : '1.2-2' }}{{ p.aplicaIva ? '' : ' (IVA 0 %)' }}
+                  </option>
+                }
+              </select>
+            </div>
+            <div class="col-6 col-sm-2">
+              <label for="cantidad" class="form-label">Cantidad</label>
+              <input id="cantidad" type="number" min="1" max="1000" class="form-control"
+                     [value]="cantidad()" (input)="cantidad.set(+$any($event.target).value)" />
+            </div>
+            <div class="col-6 col-sm-3 d-grid">
+              <button type="button" class="btn btn-outline-primary" (click)="agregarLinea()"
+                      [disabled]="productoSeleccionado() === null || cantidad() < 1">
+                Agregar
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Producto</th>
+                  <th class="text-end" style="width: 6rem">Cant.</th>
+                  <th class="text-end">P. unit.</th>
+                  <th class="text-end">Subtotal</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (l of lineas(); track l.producto.id) {
+                  <tr>
+                    <td>
+                      {{ l.producto.nombre }}
+                      @if (!l.producto.aplicaIva) { <span class="badge text-bg-secondary">IVA 0 %</span> }
+                    </td>
+                    <td>
+                      <input type="number" min="1" max="1000" class="form-control form-control-sm text-end"
+                             [attr.aria-label]="'Cantidad de ' + l.producto.nombre"
+                             [value]="l.cantidad" (change)="cambiarCantidad(l.producto.id, $any($event.target).value)" />
+                    </td>
+                    <td class="text-end">{{ l.producto.precioUnitario | currency: 'USD' : 'symbol' : '1.2-2' }}</td>
+                    <td class="text-end">{{ l.producto.precioUnitario * l.cantidad | currency: 'USD' : 'symbol' : '1.2-2' }}</td>
+                    <td class="text-end">
+                      <button type="button" class="btn btn-sm btn-link text-danger" (click)="quitarLinea(l.producto.id)"
+                              [attr.aria-label]="'Quitar ' + l.producto.nombre">Quitar</button>
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr><td colspan="5" class="text-center text-body-secondary py-3">Agregue productos a la factura.</td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Resumen y botón -->
+    <div class="col-lg-5">
+      <section class="card">
+        <div class="card-header fw-semibold">3. Resumen</div>
+        <div class="card-body">
+          <table class="table table-sm mb-3">
+            <tbody>
+              <tr><td>Subtotal {{ porcentajeIva() }} %</td><td class="text-end">{{ totales().subtotalConIva | currency: 'USD' : 'symbol' : '1.2-2' }}</td></tr>
+              <tr><td>Subtotal 0 %</td><td class="text-end">{{ totales().subtotalSinIva | currency: 'USD' : 'symbol' : '1.2-2' }}</td></tr>
+              <tr><td>IVA {{ porcentajeIva() }} %</td><td class="text-end">{{ totales().iva | currency: 'USD' : 'symbol' : '1.2-2' }}</td></tr>
+              <tr class="fw-bold"><td>Total</td><td class="text-end">{{ totales().total | currency: 'USD' : 'symbol' : '1.2-2' }}</td></tr>
+            </tbody>
+          </table>
+
+          <label for="observaciones" class="form-label">Observaciones (opcional)</label>
+          <textarea id="observaciones" class="form-control mb-3" rows="2" maxlength="300"
+                    [value]="observaciones()" (input)="observaciones.set($any($event.target).value)"></textarea>
+
+          <div class="d-grid">
+            <button type="button" class="btn btn-primary btn-lg" (click)="generarPdf()" [disabled]="!puedeGenerar()">
+              @if (generando()) {
+                <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Generando…
+              } @else {
+                Generar factura PDF
+              }
+            </button>
+          </div>
+          <p class="form-text mb-0">
+            Los precios y totales oficiales los calcula la API; esta es solo una vista previa.
+          </p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  @if (pdf(); as archivo) {
+    <section class="card mt-4">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="fw-semibold">Vista previa · {{ archivo.nombre }}</span>
+        <button type="button" class="btn btn-sm btn-success" (click)="descargar()">Descargar de nuevo</button>
+      </div>
+      <iframe [src]="archivo.vista" title="Vista previa de la factura" class="w-100 border-0" style="height: 80vh"></iframe>
+    </section>
+  }
+}

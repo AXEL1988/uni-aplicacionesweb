@@ -1,0 +1,36 @@
+@api = https://localhost:7136
+
+### Listar clientes (mock)
+GET {{api}}/api/clientes
+
+### Listar productos (mock)
+GET {{api}}/api/productos
+
+### Generar factura en PDF -> 200 application/pdf
+POST {{api}}/api/facturas/pdf
+Content-Type: application/json
+
+{
+  "clienteId": 2,
+  "items": [
+    { "productoId": 1, "cantidad": 2 },
+    { "productoId": 4, "cantidad": 3 },
+    { "productoId": 6, "cantidad": 1 }
+  ],
+  "observaciones": "Pago a 30 días"
+}
+
+### Cliente inexistente -> 400
+POST {{api}}/api/facturas/pdf
+Content-Type: application/json
+
+{ "clienteId": 99, "items": [ { "productoId": 1, "cantidad": 1 } ] }
+
+### Sin productos -> 400
+POST {{api}}/api/facturas/pdf
+Content-Type: application/json
+
+{ "clienteId": 1, "items": [] }
+
+### Configuración (% IVA)
+GET {{api}}/api/facturas/configuracion
