@@ -7,6 +7,12 @@
 **"Generar factura PDF"**, la API .NET calcula los totales y devuelve el archivo PDF, que se
 **descarga** y además se muestra en una **vista previa** dentro de la página.
 
+## Demo
+
+![Demo: elegir cliente y productos, generar el PDF y verlo en la vista previa](docs/demo.gif)
+
+PDF generado:
+
 ![Factura de ejemplo](docs/factura-ejemplo.png)
 
 ## Librería elegida: QuestPDF
