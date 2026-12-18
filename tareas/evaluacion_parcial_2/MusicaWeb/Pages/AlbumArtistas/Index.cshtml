@@ -1,0 +1,48 @@
+@page
+@model MusicaWeb.Pages.AlbumArtistas.IndexModel
+
+@{
+    ViewData["Title"] = "Álbumes y artistas";
+}
+
+<h1>Álbumes y artistas</h1>
+
+<p>
+    <a asp-page="Create">Nuevo</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.AlbumArtista[0].Rol)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AlbumArtista[0].Album)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AlbumArtista[0].Artista)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.AlbumArtista) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Rol)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Album.Titulo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Artista.NombreCompleto)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.AlbumArtistaId">Editar</a> |
+                <a asp-page="./Details" asp-route-id="@item.AlbumArtistaId">Detalles</a> |
+                <a asp-page="./Delete" asp-route-id="@item.AlbumArtistaId">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

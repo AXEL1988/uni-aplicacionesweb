@@ -1,0 +1,22 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="text-center py-4">
+    <h1 class="display-5">Sistema de Gestión de Música</h1>
+    <p class="lead">Evaluación Parcial 2: gestión de álbumes y artistas con su relación muchos a muchos (Razor Pages, EF Core y PostgreSQL).</p>
+</div>
+
+<div class="row text-center mb-4">
+    <div class="col"><div class="card"><div class="card-body"><div class="fs-2">@Model.TotalAlbumes</div>Álbumes</div></div></div>
+    <div class="col"><div class="card"><div class="card-body"><div class="fs-2">@Model.TotalArtistas</div>Artistas</div></div></div>
+    <div class="col"><div class="card"><div class="card-body"><div class="fs-2">@Model.TotalRelaciones</div>Relaciones álbum-artista</div></div></div>
+</div>
+
+<div class="list-group col-md-6 mx-auto">
+    <a class="list-group-item list-group-item-action" asp-page="/Albumes/Index">Álbumes</a>
+    <a class="list-group-item list-group-item-action" asp-page="/Artistas/Index">Artistas</a>
+    <a class="list-group-item list-group-item-action" asp-page="/AlbumArtistas/Index">Álbumes y artistas (relación)</a>
+</div>

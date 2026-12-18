@@ -1,0 +1,46 @@
+@page
+@model MusicaWeb.Pages.AlbumArtistas.EditModel
+
+@{
+    ViewData["Title"] = "Editar";
+}
+
+<h1>Editar</h1>
+
+<h4>Participación de un artista en un álbum</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="AlbumArtista.AlbumArtistaId" />
+            <div class="form-group">
+                <label asp-for="AlbumArtista.AlbumId" class="control-label"></label>
+                <select asp-for="AlbumArtista.AlbumId" class="form-control" asp-items="ViewBag.AlbumId" ></select>
+                <span asp-validation-for="AlbumArtista.AlbumId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AlbumArtista.ArtistaId" class="control-label"></label>
+                <select asp-for="AlbumArtista.ArtistaId" class="form-control" asp-items="ViewBag.ArtistaId" ></select>
+                <span asp-validation-for="AlbumArtista.ArtistaId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+<span class="text-danger">*</span>
+                <label asp-for="AlbumArtista.Rol" class="control-label"></label>
+                <input asp-for="AlbumArtista.Rol" class="form-control" aria-required="true"/>
+                <span asp-validation-for="AlbumArtista.Rol" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Guardar" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Volver a la lista</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

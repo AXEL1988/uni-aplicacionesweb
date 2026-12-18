@@ -1,0 +1,58 @@
+@page
+@model MusicaWeb.Pages.Albumes.IndexModel
+
+@{
+    ViewData["Title"] = "Álbumes";
+}
+
+<h1>Álbumes</h1>
+
+<p>
+    <a asp-page="Create">Nuevo</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Album[0].Titulo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Album[0].Genero)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Album[0].AnioLanzamiento)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Album[0].Discografica)
+            </th>
+            <th>Artistas</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Album) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Titulo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Genero)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AnioLanzamiento)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Discografica)
+            </td>
+            <td>
+                @string.Join(", ", item.AlbumArtistas.Select(aa => aa.Artista!.NombreCompleto))
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.AlbumId">Editar</a> |
+                <a asp-page="./Details" asp-route-id="@item.AlbumId">Detalles</a> |
+                <a asp-page="./Delete" asp-route-id="@item.AlbumId">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

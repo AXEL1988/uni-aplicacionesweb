@@ -1,0 +1,68 @@
+@page
+@model MusicaWeb.Pages.Albumes.DetailsModel
+
+@{
+    ViewData["Title"] = "Detalles";
+}
+
+<h1>Detalles</h1>
+
+<div>
+    <h4>Álbum</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Album.Titulo)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Album.Titulo)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Album.Genero)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Album.Genero)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Album.AnioLanzamiento)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Album.AnioLanzamiento)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Album.Discografica)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Album.Discografica)
+        </dd>
+    </dl>
+
+    <h4 class="mt-4">Artistas del álbum</h4>
+    @if (Model.Album.AlbumArtistas.Count == 0)
+    {
+        <p class="text-muted">Este álbum todavía no tiene artistas asignados.</p>
+    }
+    else
+    {
+        <table class="table table-sm">
+            <thead>
+                <tr><th>Artista</th><th>Nacionalidad</th><th>Rol</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var aa in Model.Album.AlbumArtistas.OrderBy(x => x.Rol))
+                {
+                    <tr>
+                        <td><a asp-page="/Artistas/Details" asp-route-id="@aa.ArtistaId">@aa.Artista!.NombreCompleto</a></td>
+                        <td>@aa.Artista.Nacionalidad</td>
+                        <td>@aa.Rol</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    <a class="btn btn-sm btn-outline-primary" asp-page="/AlbumArtistas/Create">Asignar artista</a>
+</div>
+<div>
+    <a asp-page="./Edit" asp-route-id="@Model.Album.AlbumId">Editar</a> |
+    <a asp-page="./Index">Volver a la lista</a>
+</div>

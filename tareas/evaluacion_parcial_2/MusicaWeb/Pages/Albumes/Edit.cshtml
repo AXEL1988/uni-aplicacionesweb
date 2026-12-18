@@ -1,0 +1,53 @@
+@page
+@model MusicaWeb.Pages.Albumes.EditModel
+
+@{
+    ViewData["Title"] = "Editar";
+}
+
+<h1>Editar</h1>
+
+<h4>Álbum</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Album.AlbumId" />
+            <div class="form-group">
+<span class="text-danger">*</span>
+                <label asp-for="Album.Titulo" class="control-label"></label>
+                <input asp-for="Album.Titulo" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Album.Titulo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+<span class="text-danger">*</span>
+                <label asp-for="Album.Genero" class="control-label"></label>
+                <input asp-for="Album.Genero" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Album.Genero" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Album.AnioLanzamiento" class="control-label"></label>
+                <input asp-for="Album.AnioLanzamiento" class="form-control" />
+                <span asp-validation-for="Album.AnioLanzamiento" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+<span class="text-danger">*</span>
+                <label asp-for="Album.Discografica" class="control-label"></label>
+                <input asp-for="Album.Discografica" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Album.Discografica" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Guardar" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Volver a la lista</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

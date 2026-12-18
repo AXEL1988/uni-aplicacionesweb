@@ -1,0 +1,19 @@
+# Base de datos PostgreSQL de la evaluación parcial 2.
+# Levantar:  docker compose up -d
+# Borrar todo (incluidos los datos):  docker compose down -v
+services:
+  db:
+    image: postgres:16
+    container_name: evaluacion-parcial-2-postgres
+    environment:
+      POSTGRES_DB: musica
+      POSTGRES_USER: tarea
+      POSTGRES_PASSWORD: tarea123
+      TZ: America/Guayaquil   # hora de Ecuador
+    ports:
+      - "5444:5432"   # puerto 5444 en la máquina para no chocar con otros PostgreSQL
+    volumes:
+      - evaluacion_parcial_2_datos:/var/lib/postgresql/data
+
+volumes:
+  evaluacion_parcial_2_datos:
